@@ -149,6 +149,11 @@ html[lang="ar"] .btn{font-family:var(--f-body-ar);letter-spacing:0;font-size:18p
 .btn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
 .btn svg{width:16px;height:16px}
 
+button.btn{cursor:pointer;font:inherit}
+html[lang="ar"] button.btn{font-family:var(--f-body-ar);font-size:18px;font-weight:700}
+html[lang="en"] button.btn{font-family:var(--f-caps);font-size:15px;letter-spacing:.08em}
+.toast{margin:0;font-size:16px;color:var(--gold-deep);background:var(--gold-soft);padding:6px 16px;border-radius:999px}
+
 .closing{margin:0;font-size:21px;text-wrap:balance;max-width:30ch}
 .sign{font-family:var(--f-script-en);font-size:34px;color:var(--gold-deep);line-height:1}
 html[lang="ar"] .sign{font-family:var(--f-script-ar);font-size:30px}
@@ -605,11 +610,21 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
       <p class="place" data-i18n="venue"></p>
       <p class="addr" data-i18n="address"></p>
       <div class="actions">
-        <a class="btn solid" id="map" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          <span data-i18n="directions"></span>
-        </a>
+        <a class="btn solid" id="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="gmaps"></span></a>
+        <a class="btn" id="waze" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Waze</span></a>
+        <a class="btn" id="uber" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><span>Uber</span></a>
+        <a class="btn" id="apple" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="amaps"></span></a>
       </div>
+    </section>
+
+    <section>
+      <p class="eyebrow" data-i18n="shareTitle"></p>
+      <div class="actions">
+        <button type="button" class="btn solid" id="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i18n="share"></span></button>
+        <a class="btn" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg><span data-i18n="whatsapp"></span></a>
+        <button type="button" class="btn" id="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg><span data-i18n="copy"></span></button>
+      </div>
+      <p class="toast" id="toast" role="status" hidden></p>
     </section>
 
     <section>
@@ -654,7 +669,9 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
       whereTitle:"المكان",
       venue:"كنيسة السيدة العذراء مريم بالوجوه",
       address:"٣ شارع الوجوه، الترعة البولاقية، شبرا، القاهرة",
-      directions:"الموقع على الخريطة",
+      directions:"الموقع على الخريطة", gmaps:"خرائط جوجل", amaps:"خرائط آبل",
+      shareTitle:"شارك الدعوة", share:"مشاركة", whatsapp:"واتساب", copy:"نسخ الرابط", copied:"تم نسخ رابط الدعوة",
+      shareText:"دعوة إكليل مينا وكريستينا\nالسبت ٢٠ فبراير ٢٠٢٧ – الساعة ٧ مساءً\nكنيسة العذراء مريم بالوجوه، ٣ شارع الوجوه، الترعة البولاقية، شبرا",
       closing:"حضوركم ومشاركتكم يكمّلان فرحتنا",
       sign:"مينا و كريستينا",
       musicHint:"اضغط لتشغيل الموسيقى", coverSub:"يتشرفان بدعوتكم لحضور إكليلهما المقدس", coverBtn:"افتح الدعوة", musicOn:"إيقاف الموسيقى", musicOff:"تشغيل الموسيقى"
@@ -674,7 +691,9 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
       whereTitle:"Where",
       venue:"St. Mary’s Church, El-Wogouh",
       address:"3 Al Wogouh St., At Teraa Al Boulaqeyah, Shubra, Cairo 4343301",
-      directions:"Get directions",
+      directions:"Get directions", gmaps:"Google Maps", amaps:"Apple Maps",
+      shareTitle:"Share the invitation", share:"Share", whatsapp:"WhatsApp", copy:"Copy link", copied:"Invitation link copied",
+      shareText:"Mina & Christina\u2019s wedding\nSaturday, 20 February 2027 \u2013 7:00 PM\nVirgin Mary Church, 3 Al Wogouh St., At Teraa Al Boulaqeyah, Shubra, Cairo",
       closing:"Your presence will make our joy complete",
       sign:"Mina & Christina",
       musicHint:"Tap to play music", coverSub:"invite you to their holy matrimony", coverBtn:"Open invitation", musicOn:"Pause music", musicOff:"Play music"
@@ -686,7 +705,39 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
   var lang = "ar";
 
   var mapQ = encodeURIComponent("Virgin Mary Church, 3 Al Wogouh, At Teraa Al Boulaqeyah, Shubra, Cairo Governorate 4343301");
-  document.getElementById("map").href = "https://www.google.com/maps/search/?api=1&query=" + mapQ;
+  // Set these to the church's exact coordinates (from a Google Maps link) for pin-point accuracy in every app.
+  var LAT = null, LNG = null;
+  var ADDR = "Virgin Mary Church, 3 Al Wogouh, At Teraa Al Boulaqeyah, Shubra, Cairo Governorate 4343301";
+  var A = encodeURIComponent(ADDR), hasLL = LAT !== null && LNG !== null, LL = hasLL ? LAT + "," + LNG : "";
+  document.getElementById("map").href = "https://www.google.com/maps/search/?api=1&query=" + (hasLL ? LL : mapQ);
+  document.getElementById("waze").href = "https://waze.com/ul?" + (hasLL ? "ll=" + LL : "q=" + A) + "&navigate=yes";
+  document.getElementById("apple").href = "https://maps.apple.com/?" + (hasLL ? "ll=" + LL + "&q=" + encodeURIComponent("Virgin Mary Church") : "q=" + A) + "&dirflg=d";
+  document.getElementById("uber").href = "https://m.uber.com/ul/?action=setPickup&pickup=my_location"
+    + "&dropoff[nickname]=" + encodeURIComponent("Virgin Mary Church - El Wogouh")
+    + "&dropoff[formatted_address]=" + A
+    + (hasLL ? "&dropoff[latitude]=" + LAT + "&dropoff[longitude]=" + LNG : "");
+
+  function inviteUrl(){ return /^https?:/.test(location.href) ? location.href.split("#")[0] : ""; }
+  function shareMsg(){ var u = inviteUrl(); return T[lang].shareText + (u ? "\n" + u : ""); }
+  function toast(msg){ var t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function(){ t.hidden = true; }, 2500); }
+  function copyLink(){
+    var text = inviteUrl() || shareMsg();
+    var done = function(){ toast(T[lang].copied); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove();
+  }
+  document.getElementById("share-btn").addEventListener("click", function(){
+    var data = { title: document.title, text: T[lang].shareText };
+    var u = inviteUrl(); if(u) data.url = u;
+    if(navigator.share){ navigator.share(data).catch(function(){}); }
+    else { copyLink(); }
+  });
+  document.getElementById("copy-btn").addEventListener("click", copyLink);
 
   function calUrl(){
     var t = T[lang];
@@ -720,6 +771,7 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = T[l][el.dataset.i18nHtml]; });
     document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang===l ? "true":"false"); });
     document.getElementById("cal").href = calUrl();
+    var wa = document.getElementById("wa"); if(wa && typeof shareMsg === "function") wa.href = "https://wa.me/?text=" + encodeURIComponent(shareMsg());
     var mb = document.getElementById("music-btn"); mb.setAttribute("aria-label", T[l][mb.getAttribute("aria-pressed")==="true" ? "musicOn" : "musicOff"]);
     window.__T = T; window.__lang = l;
     tick();

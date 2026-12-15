@@ -610,10 +610,7 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
       <p class="place" data-i18n="venue"></p>
       <p class="addr" data-i18n="address"></p>
       <div class="actions">
-        <a class="btn solid" id="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="gmaps"></span></a>
-        <a class="btn" id="waze" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Waze</span></a>
-        <a class="btn" id="uber" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><span>Uber</span></a>
-        <a class="btn" id="apple" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="amaps"></span></a>
+        <a class="btn solid" id="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="openLoc"></span></a>
       </div>
     </section>
 
@@ -621,8 +618,6 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
       <p class="eyebrow" data-i18n="shareTitle"></p>
       <div class="actions">
         <button type="button" class="btn solid" id="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i18n="share"></span></button>
-        <a class="btn" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg><span data-i18n="whatsapp"></span></a>
-        <button type="button" class="btn" id="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg><span data-i18n="copy"></span></button>
       </div>
       <p class="toast" id="toast" role="status" hidden></p>
     </section>
@@ -669,7 +664,7 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
       whereTitle:"المكان",
       venue:"كنيسة السيدة العذراء مريم بالوجوه",
       address:"٣ شارع الوجوه، الترعة البولاقية، شبرا، القاهرة",
-      directions:"الموقع على الخريطة", gmaps:"خرائط جوجل", amaps:"خرائط آبل",
+      directions:"الموقع على الخريطة", gmaps:"خرائط جوجل", amaps:"خرائط آبل", openLoc:"افتح الموقع", appsHint:"اختر التطبيق: خرائط جوجل، أوبر، كريم، بولت، إن درايف…",
       shareTitle:"شارك الدعوة", share:"مشاركة", whatsapp:"واتساب", copy:"نسخ الرابط", copied:"تم نسخ رابط الدعوة",
       shareText:"دعوة إكليل مينا وكريستينا\nالسبت ٢٠ فبراير ٢٠٢٧ – الساعة ٧ مساءً\nكنيسة العذراء مريم بالوجوه، ٣ شارع الوجوه، الترعة البولاقية، شبرا",
       closing:"حضوركم ومشاركتكم يكمّلان فرحتنا",
@@ -691,7 +686,7 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
       whereTitle:"Where",
       venue:"St. Mary’s Church, El-Wogouh",
       address:"3 Al Wogouh St., At Teraa Al Boulaqeyah, Shubra, Cairo 4343301",
-      directions:"Get directions", gmaps:"Google Maps", amaps:"Apple Maps",
+      directions:"Get directions", gmaps:"Google Maps", amaps:"Apple Maps", openLoc:"Open location", appsHint:"Choose an app: Google Maps, Uber, Careem, Bolt, inDrive…",
       shareTitle:"Share the invitation", share:"Share", whatsapp:"WhatsApp", copy:"Copy link", copied:"Invitation link copied",
       shareText:"Mina & Christina\u2019s wedding\nSaturday, 20 February 2027 \u2013 7:00 PM\nVirgin Mary Church, 3 Al Wogouh St., At Teraa Al Boulaqeyah, Shubra, Cairo",
       closing:"Your presence will make our joy complete",
@@ -710,12 +705,17 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
   var ADDR = "Virgin Mary Church, 3 Al Wogouh, At Teraa Al Boulaqeyah, Shubra, Cairo Governorate 4343301";
   var A = encodeURIComponent(ADDR), hasLL = LAT !== null && LNG !== null, LL = hasLL ? LAT + "," + LNG : "";
   document.getElementById("map").href = "https://www.google.com/maps/search/?api=1&query=" + (hasLL ? LL : mapQ);
-  document.getElementById("waze").href = "https://waze.com/ul?" + (hasLL ? "ll=" + LL : "q=" + A) + "&navigate=yes";
-  document.getElementById("apple").href = "https://maps.apple.com/?" + (hasLL ? "ll=" + LL + "&q=" + encodeURIComponent("Virgin Mary Church") : "q=" + A) + "&dirflg=d";
-  document.getElementById("uber").href = "https://m.uber.com/ul/?action=setPickup&pickup=my_location"
-    + "&dropoff[nickname]=" + encodeURIComponent("Virgin Mary Church - El Wogouh")
-    + "&dropoff[formatted_address]=" + A
-    + (hasLL ? "&dropoff[latitude]=" + LAT + "&dropoff[longitude]=" + LNG : "");
+  // Android: a geo: link makes the phone ask which app to use (Maps, Uber, Careem, Bolt, inDrive...).
+  // iPhone: Apple Maps. Computers: Google Maps in the browser.
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var mapEl = document.getElementById("map");
+  if(isAndroid){
+    mapEl.href = hasLL ? "geo:" + LL + "?q=" + LL + "(" + encodeURIComponent("Virgin Mary Church") + ")" : "geo:0,0?q=" + A;
+    mapEl.removeAttribute("target");
+  } else if(isIOS){
+    mapEl.href = "https://maps.apple.com/?" + (hasLL ? "ll=" + LL + "&q=" + encodeURIComponent("Virgin Mary Church") : "q=" + A);
+  }
 
   function inviteUrl(){ return /^https?:/.test(location.href) ? location.href.split("#")[0] : ""; }
   function shareMsg(){ var u = inviteUrl(); return T[lang].shareText + (u ? "\n" + u : ""); }
@@ -737,7 +737,7 @@ html[lang="en"] .cover .open{font:500 18px/1 var(--f-caps);letter-spacing:.08em}
     if(navigator.share){ navigator.share(data).catch(function(){}); }
     else { copyLink(); }
   });
-  document.getElementById("copy-btn").addEventListener("click", copyLink);
+
 
   function calUrl(){
     var t = T[lang];
